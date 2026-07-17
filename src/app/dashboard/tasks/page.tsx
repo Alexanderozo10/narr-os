@@ -248,7 +248,7 @@ export default function TasksPage() {
               exit={{ opacity: 0, height: 0 }}
               variants={itemVariants}
             >
-              <TaskFilters filters={filters} setFilters={setFilters} />
+              <TaskFilters activeFilters={filters} onFilterChange={setFilters} />
             </motion.div>
           )}
         </AnimatePresence>
