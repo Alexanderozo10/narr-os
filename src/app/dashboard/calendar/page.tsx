@@ -270,7 +270,7 @@ export default function CalendarPage() {
                   return e.start_time === dayStr;
                 })}
                 selectedDate={calendar.selectedDate}
-                viewMode="day"
+                viewMode="week"
                 onSelectDate={handleSelectDate}
                 onSelectEvent={handleSelectEvent}
               />
