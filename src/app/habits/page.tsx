@@ -70,13 +70,13 @@ export default function HabitsPage() {
           >
             {habits.map((habit, idx) => (
               <motion.div key={habit.id} variants={ANIMATION.staggerItem}>
-                <Card
-                  className="p-6 hover:shadow-lg h-full border-l-4"
-                  style={{ borderLeftColor: habit.color || '#f59e0b' }}
-                  hover
-                  animated
-                  delay={idx * 0.1}
-                >
+                <div style={{ borderLeftColor: habit.color || '#f59e0b' }}>
+                  <Card
+                    className="p-6 hover:shadow-lg h-full border-l-4"
+                    hover
+                    animated
+                    delay={idx * 0.1}
+                  >
                   <div className="space-y-4">
                     <div className="flex items-start justify-between">
                       <h3 className="text-xl font-bold text-slate-900 dark:text-white flex-1">
@@ -99,7 +99,8 @@ export default function HabitsPage() {
                       </p>
                     )}
                   </div>
-                </Card>
+                  </Card>
+                </div>
               </motion.div>
             ))}
           </motion.div>
