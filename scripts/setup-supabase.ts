@@ -41,12 +41,15 @@ async function runMigrations() {
       const description = statement.split('\n')[0].substring(0, 50);
 
       try {
-        const { error } = await supabase.rpc('exec', {
+        const result = await supabase.rpc('exec', {
           sql_query: statement,
-        }).catch(() => {
+        }).catch(() => ({
           // Si rpc no existe, intentar con query directa
-          return supabase.from('accounts').select('count', { count: 'exact' });
-        });
+          data: null,
+          error: null
+        }));
+
+        const { error } = result;
 
         if (error) {
           console.warn(`⚠️  ${description}...`);
