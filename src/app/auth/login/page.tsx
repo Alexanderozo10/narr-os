@@ -153,8 +153,8 @@ export default function LoginPage() {
               <Link
                 href="/auth/forgot-password"
                 style={{color: '#667eea', textDecoration: 'none', fontWeight: '500', transition: 'color 0.3s'}}
-                onMouseEnter={(e) => e.target.style.color = '#764ba2'}
-                onMouseLeave={(e) => e.target.style.color = '#667eea'}
+                onMouseEnter={(e) => (e.currentTarget as HTMLElement).style.color = '#764ba2'}
+                onMouseLeave={(e) => (e.currentTarget as HTMLElement).style.color = '#667eea'}
               >
                 Olvidé mi contraseña
               </Link>
