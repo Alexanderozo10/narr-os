@@ -102,7 +102,7 @@ export default function FinancePage() {
   // Actualizar cuentas con balance dinámico
   const dynamicAccounts = useMemo(() => {
     return accounts.map(acc => {
-      const accountMovements = movements.filter(m => m.accountId === acc.id);
+      const accountMovements = movements.filter(m => m.fromAccountId === acc.id);
       const accountBalance = accountMovements.reduce((bal, m) => {
         if (m.type === 'income' || m.type === 'return') return bal + m.amount;
         if (m.type === 'expense' || m.type === 'savings' || m.type === 'investment') return bal - m.amount;
