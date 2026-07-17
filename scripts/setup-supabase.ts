@@ -41,13 +41,17 @@ async function runMigrations() {
       const description = statement.split('\n')[0].substring(0, 50);
 
       try {
-        const result = await supabase.rpc('exec', {
-          sql_query: statement,
-        }).catch(() => ({
-          // Si rpc no existe, intentar con query directa
-          data: null,
-          error: null
-        }));
+        let result;
+        try {
+          result = await supabase.rpc('exec', {
+            sql_query: statement,
+          });
+        } catch (e) {
+          result = {
+            data: null,
+            error: null
+          };
+        }
 
         const { error } = result;
 
