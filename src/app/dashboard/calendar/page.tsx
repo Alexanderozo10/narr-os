@@ -203,23 +203,11 @@ export default function CalendarPage() {
               const today = new Date();
               return eDate.toDateString() === today.toDateString();
             }).length}
-            tasksScheduledCount={calendar.filteredEvents.filter(e => {
-              const eDate = new Date(e.start_time);
-              const today = new Date();
-              return e.type === 'task' && eDate.toDateString() === today.toDateString();
-            }).length}
-            habitsPendingCount={calendar.filteredEvents.filter(e => {
-              const eDate = new Date(e.start_time);
-              const today = new Date();
-              return e.type === 'habit' && eDate.toDateString() === today.toDateString();
-            }).length}
+            tasksScheduledCount={0}
+            habitsPendingCount={0}
             hoursOccupied={5}
             timeFree={3}
-            importantEventsCount={calendar.filteredEvents.filter(e => {
-              const eDate = new Date(e.start_time);
-              const today = new Date();
-              return (e.priority === 'HIGH' || e.priority === 'URGENT') && eDate.toDateString() === today.toDateString();
-            }).length}
+            importantEventsCount={0}
           />
         </div>
 
