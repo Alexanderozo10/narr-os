@@ -199,24 +199,24 @@ export default function CalendarPage() {
         <div className="flex-shrink-0">
           <CalendarKPICards
             eventsTodayCount={calendar.filteredEvents.filter(e => {
-              const eDate = new Date(e.startDate);
+              const eDate = new Date(e.start_time);
               const today = new Date();
               return eDate.toDateString() === today.toDateString();
             }).length}
             tasksScheduledCount={calendar.filteredEvents.filter(e => {
-              const eDate = new Date(e.startDate);
+              const eDate = new Date(e.start_time);
               const today = new Date();
               return e.type === 'task' && eDate.toDateString() === today.toDateString();
             }).length}
             habitsPendingCount={calendar.filteredEvents.filter(e => {
-              const eDate = new Date(e.startDate);
+              const eDate = new Date(e.start_time);
               const today = new Date();
               return e.type === 'habit' && eDate.toDateString() === today.toDateString();
             }).length}
             hoursOccupied={5}
             timeFree={3}
             importantEventsCount={calendar.filteredEvents.filter(e => {
-              const eDate = new Date(e.startDate);
+              const eDate = new Date(e.start_time);
               const today = new Date();
               return (e.priority === 'HIGH' || e.priority === 'URGENT') && eDate.toDateString() === today.toDateString();
             }).length}
@@ -242,7 +242,7 @@ export default function CalendarPage() {
             {calendar.viewMode === 'month' && (
               <CalendarGrid
                 events={calendar.filteredEvents.filter((e) => {
-                  const eDate = new Date(e.startDate);
+                  const eDate = new Date(e.start_time);
                   return (
                     eDate.getFullYear() === calendar.selectedDate.getFullYear() &&
                     eDate.getMonth() === calendar.selectedDate.getMonth()
@@ -265,7 +265,7 @@ export default function CalendarPage() {
                   );
                   const weekEnd = new Date(weekStart);
                   weekEnd.setDate(weekEnd.getDate() + 6);
-                  const eDate = new Date(e.startDate);
+                  const eDate = new Date(e.start_time);
                   return eDate >= weekStart && eDate <= weekEnd;
                 })}
                 selectedDate={calendar.selectedDate}
@@ -279,7 +279,7 @@ export default function CalendarPage() {
               <CalendarGrid
                 events={calendar.filteredEvents.filter((e) => {
                   const dayStr = calendar.selectedDate.toISOString().split('T')[0];
-                  return e.startDate === dayStr;
+                  return e.start_time === dayStr;
                 })}
                 selectedDate={calendar.selectedDate}
                 viewMode="day"
@@ -301,7 +301,7 @@ export default function CalendarPage() {
                 events={calendar.filteredEvents.filter((e) => {
                   const today = new Date();
                   today.setHours(0, 0, 0, 0);
-                  return new Date(e.startDate) >= today;
+                  return new Date(e.start_time) >= today;
                 })}
                 selectedDate={calendar.selectedDate}
                 onSelectEvent={handleSelectEvent}
@@ -330,7 +330,7 @@ export default function CalendarPage() {
           <div className="hidden lg:block w-80 flex-shrink-0 overflow-y-auto">
             <CalendarRightPanel
                 todayEvents={calendar.filteredEvents.filter(e => {
-                  const eDate = new Date(e.startDate);
+                  const eDate = new Date(e.start_time);
                   const today = new Date();
                   return eDate.toDateString() === today.toDateString();
                 })}
