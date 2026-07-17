@@ -119,8 +119,8 @@ export default function LoginPage() {
                 placeholder="tu@email.com"
                 disabled={isLoading}
                 style={{width: '100%', padding: '14px 16px', border: '2px solid #e5e7eb', borderRadius: '10px', backgroundColor: '#ffffff', color: '#111827', fontSize: '14px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)', transition: 'all 0.3s ease'}}
-                onFocus={(e) => {e.target.style.borderColor = '#0ea5e9'; e.target.style.boxShadow = '0 0 0 3px rgba(14, 165, 233, 0.1)'}}
-                onBlur={(e) => {e.target.style.borderColor = '#e5e7eb'; e.target.style.boxShadow = '0 1px 3px rgba(0,0,0,0.1)'}}
+                onFocus={(e) => {(e.currentTarget as HTMLElement).style.borderColor = '#0ea5e9'; (e.currentTarget as HTMLElement).style.boxShadow = '0 0 0 3px rgba(14, 165, 233, 0.1)'}}
+                onBlur={(e) => {(e.currentTarget as HTMLElement).style.borderColor = '#e5e7eb'; (e.currentTarget as HTMLElement).style.boxShadow = '0 1px 3px rgba(0,0,0,0.1)'}}
                 className=""
               />
             </div>
@@ -138,8 +138,8 @@ export default function LoginPage() {
                 placeholder="••••••••"
                 disabled={isLoading}
                 style={{width: '100%', padding: '14px 16px', border: '2px solid #e5e7eb', borderRadius: '10px', backgroundColor: '#ffffff', color: '#111827', fontSize: '14px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)', transition: 'all 0.3s ease'}}
-                onFocus={(e) => {e.target.style.borderColor = '#0ea5e9'; e.target.style.boxShadow = '0 0 0 3px rgba(14, 165, 233, 0.1)'}}
-                onBlur={(e) => {e.target.style.borderColor = '#e5e7eb'; e.target.style.boxShadow = '0 1px 3px rgba(0,0,0,0.1)'}}
+                onFocus={(e) => {(e.currentTarget as HTMLElement).style.borderColor = '#0ea5e9'; (e.currentTarget as HTMLElement).style.boxShadow = '0 0 0 3px rgba(14, 165, 233, 0.1)'}}
+                onBlur={(e) => {(e.currentTarget as HTMLElement).style.borderColor = '#e5e7eb'; (e.currentTarget as HTMLElement).style.boxShadow = '0 1px 3px rgba(0,0,0,0.1)'}}
                 className=""
               />
             </div>
@@ -165,8 +165,8 @@ export default function LoginPage() {
               type="submit"
               disabled={isLoading}
               style={{width: '100%', padding: '14px 24px', fontSize: '16px', fontWeight: '600', color: '#ffffff', backgroundColor: '#0ea5e9', border: 'none', borderRadius: '10px', cursor: isLoading ? 'not-allowed' : 'pointer', boxShadow: '0 4px 12px rgba(14, 165, 233, 0.3)', transition: 'all 0.3s ease', opacity: isLoading ? 0.6 : 1}}
-              onMouseEnter={(e) => !isLoading && (e.target.style.backgroundColor = '#0284c7')}
-              onMouseLeave={(e) => !isLoading && (e.target.style.backgroundColor = '#0ea5e9')}
+              onMouseEnter={(e) => !isLoading && ((e.currentTarget as HTMLElement).style.backgroundColor = '#0284c7')}
+              onMouseLeave={(e) => !isLoading && ((e.currentTarget as HTMLElement).style.backgroundColor = '#0ea5e9')}
             >
               {isLoading ? 'Iniciando sesión...' : 'Inicia sesión'}
             </button>
@@ -184,8 +184,8 @@ export default function LoginPage() {
             onClick={handleGoogleLogin}
             disabled={isLoading}
             style={{width: '100%', padding: '10px 16px', fontSize: '13px', fontWeight: '500', color: '#374151', backgroundColor: '#ffffff', border: '2px solid #e5e7eb', borderRadius: '12px', cursor: isLoading ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', transition: 'all 0.3s ease', opacity: isLoading ? 0.6 : 1}}
-            onMouseEnter={(e) => !isLoading && (e.target.style.backgroundColor = '#f9fafb')}
-            onMouseLeave={(e) => !isLoading && (e.target.style.backgroundColor = '#ffffff')}
+            onMouseEnter={(e) => !isLoading && ((e.currentTarget as HTMLElement).style.backgroundColor = '#f9fafb')}
+            onMouseLeave={(e) => !isLoading && ((e.currentTarget as HTMLElement).style.backgroundColor = '#ffffff')}
           >
             <svg style={{width: '16px', height: '16px'}} viewBox="0 0 24 24">
               <path
@@ -214,8 +214,8 @@ export default function LoginPage() {
             <Link
               href="/auth/signup"
               style={{color: '#667eea', fontWeight: '600', textDecoration: 'none', transition: 'color 0.3s'}}
-              onMouseEnter={(e) => e.target.style.color = '#764ba2'}
-              onMouseLeave={(e) => e.target.style.color = '#667eea'}
+              onMouseEnter={(e) => (e.currentTarget as HTMLElement).style.color = '#764ba2'}
+              onMouseLeave={(e) => (e.currentTarget as HTMLElement).style.color = '#667eea'}
             >
               Crea una aquí
             </Link>
