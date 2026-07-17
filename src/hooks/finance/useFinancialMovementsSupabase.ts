@@ -8,8 +8,9 @@ import { Movement } from '@/types/finance';
 import { supabase } from '@/lib/supabase-client';
 
 export interface DateRange {
-  from?: Date;
-  to?: Date;
+  type: 'today' | 'yesterday' | 'week' | 'month' | '30days' | '3months' | 'year' | 'custom';
+  startDate?: Date;
+  endDate?: Date;
 }
 
 interface UseFinancialMovementsReturn {
@@ -33,7 +34,7 @@ interface UseFinancialMovementsReturn {
 
 export function useFinancialMovementsSupabase(initialMovements: Movement[] = []): UseFinancialMovementsReturn {
   const [movements, setMovements] = useState<Movement[]>(initialMovements);
-  const [dateRange, setDateRange] = useState<DateRange>({});
+  const [dateRange, setDateRange] = useState<DateRange>({ type: 'month' });
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const initializedRef = useRef(false);

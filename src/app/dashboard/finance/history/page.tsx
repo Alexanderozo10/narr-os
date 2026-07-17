@@ -7,7 +7,7 @@ import { ModulePage } from '@/components/ModulePage';
 import { MovementCard } from '@/components/finance';
 import { DateRangeSelector } from '@/components/finance/DateRangeSelector';
 import { useFinancialMovementsSupabase } from '@/hooks/finance/useFinancialMovementsSupabase';
-import type { DateRange } from '@/hooks/finance/useFinancialMovementsSupabase';
+import type { DateRange } from '@/hooks/finance/useFinancialMovements';
 import { ClientOnly } from '@/components/finance/ClientOnly';
 import { ArrowLeft, History, Trash2 } from 'lucide-react';
 
