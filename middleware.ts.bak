@@ -1,0 +1,62 @@
+/**
+ * @file middleware.ts
+ * @description Middleware de Next.js para protección de rutas basada en autenticación.
+ * Verifica si el usuario tiene sesión válida antes de permitir acceso a rutas protegidas.
+ *
+ * Este middleware se ejecuta en el edge (muy rápido) antes de que llegue la request
+ * al servidor/cliente. Proporciona la seguridad real de las rutas.
+ */
+
+import { type NextRequest, NextResponse } from 'next/server';
+
+/**
+ * Rutas protegidas: requieren autenticación
+ */
+const PROTECTED_ROUTE_PREFIXES = ['/dashboard', '/tasks', '/habits', '/finance', '/crm', '/settings'];
+
+/**
+ * Middleware que se ejecuta en TODAS las requests
+ *
+ * En desarrollo sin Supabase, redirige:
+ * - / → /auth/login
+ * - /dashboard/* → /auth/login (si no hay token)
+ *
+ * @param request - Request de Next.js
+ * @returns Response o redirect
+ */
+export function middleware(request: NextRequest) {
+  const pathname = request.nextUrl.pathname;
+
+  // Redirigir / a login
+  if (pathname === '/') {
+    return NextResponse.redirect(new URL('/auth/login', request.url));
+  }
+
+  // Redirigir rutas protegidas a login
+  const isProtectedRoute = PROTECTED_ROUTE_PREFIXES.some((prefix) => pathname.startsWith(prefix));
+  if (isProtectedRoute) {
+    const redirectUrl = new URL('/auth/login', request.url);
+    redirectUrl.searchParams.set('next', pathname);
+    return NextResponse.redirect(redirectUrl);
+  }
+
+  return NextResponse.next();
+}
+
+/**
+ * Configurar qué rutas ejecutan el middleware
+ *
+ * matcher es un array de patrones que determinan qué rutas ejecutan middleware
+ * - Usa glob patterns
+ * - Excluye archivos estáticos con :(...)
+ */
+export const config = {
+  matcher: [
+    /*
+     * Ejecutar middleware en todas las rutas EXCEPTO:
+     * - Archivos estáticos (assets, imágenes, etc)
+     * - Archivos especiales de Next (_next, etc)
+     */
+    '/((?!_next/static|_next/image|favicon.ico|.*\\.png|.*\\.jpg|.*\\.jpeg).*)',
+  ],
+};

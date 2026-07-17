@@ -1,0 +1,21 @@
+{
+  "name": "NARR OS - Personal Operating System",
+  "short_name": "NARR OS",
+  "description": "Unify your life in one place. Personal Operating System",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0ea5e9",
+  "orientation": "portrait-primary",
+  "icons": [],
+  "categories": ["productivity"],
+  "shortcuts": [
+    {
+      "name": "Quick Task",
+      "short_name": "Task",
+      "description": "Create a quick task",
+      "url": "/tasks/new"
+    }
+  ]
+}

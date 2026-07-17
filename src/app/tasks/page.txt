@@ -1,0 +1,15 @@
+'use client';
+
+import { useEffect } from 'react';
+import { useTasks } from '@/hooks/useTasks';
+import type { Task } from '@/types';
+
+export default function TasksPage() {
+  const { tasks, isLoading, error, fetchTasks } = useTasks();
+
+  useEffect(() => {
+    fetchTasks();
+  }, [fetchTasks]);
+
+  if (isLoading) return <div className="p-4">Cargando tareas...</div>;
+  if (error) return <div className="p-4 text-red-500">Error: {error}</div>;

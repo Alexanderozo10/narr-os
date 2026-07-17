@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    @apply antialiased;
+  }
+
+  html {
+    color-scheme: light dark;
+  }
+
+  body {
+    @apply bg-white dark:bg-slate-900 text-slate-900 dark:text-white transition-colors;
+  }
+}
+
+@layer components {
+  /* Custom component utilities can go here */
+  .glass {
+    @apply bg-white/30 backdrop-blur-md border border-white/20;
+  }
+}
+
+/* Utilities layer for any custom utilities */
+@layer utilities {
+  .transition-smooth {
+    @apply transition-all duration-250 ease-in-out;
+  }
+}

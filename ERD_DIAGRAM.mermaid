@@ -1,0 +1,105 @@
+erDiagram
+    %% MÓDULO: USUARIOS
+    USERS ||--o{ USER_SETTINGS : has
+    USERS ||--o{ USER_PREFERENCES : has
+    USERS ||--o{ USER_ROLES : has
+    USERS ||--o{ USER_AUDIT_LOG : tracks
+
+    %% MÓDULO: TAREAS
+    USERS ||--o{ TASK_CATEGORIES : owns
+    USERS ||--o{ TASK_STATUSES : owns
+    USERS ||--o{ TASK_PRIORITIES : owns
+    USERS ||--o{ TASKS : owns
+    TASK_CATEGORIES ||--o{ TASKS : categorizes
+    TASK_STATUSES ||--o{ TASKS : determines_status
+    TASK_PRIORITIES ||--o{ TASKS : determines_priority
+    TASKS ||--o{ TASK_TAGS : has
+    TASKS ||--o{ TASK_TAG_ASSIGNMENTS : assigned_tags
+    TASK_TAGS ||--o{ TASK_TAG_ASSIGNMENTS : tagged
+    TASKS ||--o{ TASK_SUBTASKS : has_subtasks
+    TASKS ||--o{ TASK_REMINDERS : has_reminders
+    TASKS ||--o{ TASK_ATTACHMENTS : has_attachments
+    USERS ||--o{ TASK_ATTACHMENTS : uploads
+
+    %% MÓDULO: HÁBITOS
+    USERS ||--o{ HABITS : owns
+    HABITS ||--o{ HABIT_LOGS : tracks
+    HABITS ||--o{ HABIT_STREAKS : maintains
+    HABITS ||--o{ HABIT_GOALS : has_goals
+    HABITS ||--o{ HABIT_STATISTICS : generates_stats
+
+    %% MÓDULO: CALENDARIO
+    USERS ||--o{ CALENDAR_EVENTS : creates
+    CALENDAR_EVENTS ||--o{ CALENDAR_ATTENDEES : has_attendees
+    USERS ||--o{ CALENDAR_ATTENDEES : attends_as
+    USERS ||--o{ CALENDAR_SYNC_LOGS : manages_sync
+
+    %% MÓDULO: FINANZAS
+    USERS ||--o{ FINANCIAL_ACCOUNTS : owns
+    USERS ||--o{ FINANCIAL_CATEGORIES : defines
+    FINANCIAL_ACCOUNTS ||--o{ FINANCIAL_TRANSACTIONS : records
+    FINANCIAL_CATEGORIES ||--o{ FINANCIAL_TRANSACTIONS : categorizes_transaction
+    USERS ||--o{ FINANCIAL_BUDGETS : sets
+    FINANCIAL_CATEGORIES ||--o{ FINANCIAL_BUDGETS : budgets_category
+    USERS ||--o{ FINANCIAL_SAVINGS_GOALS : defines_goals
+    USERS ||--o{ FINANCIAL_DEBTS : manages
+    USERS ||--o{ FINANCIAL_TRANSFERS : initiates
+    FINANCIAL_ACCOUNTS ||--o{ FINANCIAL_TRANSFERS : source_account
+    FINANCIAL_ACCOUNTS ||--o{ FINANCIAL_TRANSFERS : destination_account
+
+    %% MÓDULO: CRM
+    USERS ||--o{ CRM_COMPANIES : owns
+    USERS ||--o{ CRM_CONTACTS : manages
+    CRM_COMPANIES ||--o{ CRM_CONTACTS : has_employees
+    USERS ||--o{ CRM_VISITS : logs
+    CRM_CONTACTS ||--o{ CRM_VISITS : receives_visit
+    CRM_COMPANIES ||--o{ CRM_OPPORTUNITIES : has_opportunities
+    USERS ||--o{ CRM_OPPORTUNITIES : pursues
+    CRM_CONTACTS ||--o{ CRM_OPPORTUNITIES : related_to_contact
+    USERS ||--o{ CRM_ACTIVITIES : manages_activities
+    CRM_CONTACTS ||--o{ CRM_ACTIVITIES : has_activity
+    CRM_COMPANIES ||--o{ CRM_ACTIVITIES : company_activity
+    CRM_OPPORTUNITIES ||--o{ CRM_ACTIVITIES : opportunity_activity
+
+    %% MÓDULO: UNIVERSIDAD
+    USERS ||--o{ UNIVERSITY_SUBJECTS : enrolls_in
+    USERS ||--o{ UNIVERSITY_INSTRUCTORS : knows
+    UNIVERSITY_SUBJECTS ||--o{ UNIVERSITY_INSTRUCTORS : taught_by
+    UNIVERSITY_SUBJECTS ||--o{ UNIVERSITY_SUBJECT_INSTRUCTORS : subject_instructor
+    UNIVERSITY_INSTRUCTORS ||--o{ UNIVERSITY_SUBJECT_INSTRUCTORS : instructor_subject
+    UNIVERSITY_SUBJECTS ||--o{ UNIVERSITY_SCHEDULES : has_schedule
+    UNIVERSITY_SUBJECTS ||--o{ UNIVERSITY_FORUMS : discusses
+    USERS ||--o{ UNIVERSITY_FORUMS : creates_forum
+    UNIVERSITY_FORUMS ||--o{ UNIVERSITY_FORUM_REPLIES : has_replies
+    USERS ||--o{ UNIVERSITY_FORUM_REPLIES : writes_reply
+    USERS ||--o{ UNIVERSITY_WORKSHOPS : attends
+    UNIVERSITY_SUBJECTS ||--o{ UNIVERSITY_WORKSHOPS : related_to_subject
+    USERS ||--o{ UNIVERSITY_EXAMS : takes
+    UNIVERSITY_SUBJECTS ||--o{ UNIVERSITY_EXAMS : covers_exam
+    USERS ||--o{ UNIVERSITY_NOTES : writes
+    UNIVERSITY_SUBJECTS ||--o{ UNIVERSITY_NOTES : about_subject
+    USERS ||--o{ UNIVERSITY_GRADE_AVERAGES : has_average
+    UNIVERSITY_SUBJECTS ||--o{ UNIVERSITY_GRADE_AVERAGES : calculates_average
+    USERS ||--o{ UNIVERSITY_FILES : uploads_file
+    UNIVERSITY_SUBJECTS ||--o{ UNIVERSITY_FILES : related_to_subject
+
+    %% MÓDULO: KNOWLEDGE HUB
+    USERS ||--o{ KNOWLEDGE_DOCUMENTS : owns
+    USERS ||--o{ KNOWLEDGE_NOTES : writes
+    USERS ||--o{ KNOWLEDGE_TAGS : creates_tags
+    KNOWLEDGE_DOCUMENTS ||--o{ KNOWLEDGE_TAG_ASSIGNMENTS : tagged_with_doc
+    KNOWLEDGE_TAGS ||--o{ KNOWLEDGE_TAG_ASSIGNMENTS : assigned_to_doc
+
+    %% MÓDULO: GAMIFICACIÓN
+    USERS ||--o{ GAMIFICATION_LEVELS : has_level
+    GAMIFICATION_ACHIEVEMENTS ||--o{ GAMIFICATION_USER_ACHIEVEMENTS : unlocked_by
+    USERS ||--o{ GAMIFICATION_USER_ACHIEVEMENTS : unlocks
+    GAMIFICATION_MISSIONS ||--o{ GAMIFICATION_USER_MISSIONS : assigned_to
+    USERS ||--o{ GAMIFICATION_USER_MISSIONS : undertakes
+    USERS ||--o{ GAMIFICATION_LIFE_SCORE : has_score
+
+    %% MÓDULO: IA
+    USERS ||--o{ AI_CONVERSATIONS : has_conversations
+    AI_CONVERSATIONS ||--o{ AI_MESSAGES : contains_messages
+    USERS ||--o{ AI_RECOMMENDATIONS : receives
+    USERS ||--o{ AI_AUTOMATIONS : creates_automations
