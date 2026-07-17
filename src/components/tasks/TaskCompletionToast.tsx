@@ -30,7 +30,7 @@ export const TaskCompletionToast = ({
           initial={{ opacity: 0, y: 50, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 50, scale: 0.95 }}
-          transition={{ type: 'spring', damping: 20, stiffness: 300 }}
+          transition={{ duration: 0.3 }}
           onAnimationComplete={() => {
             setTimeout(onClose, 3000);
           }}

@@ -62,7 +62,7 @@ export default function UniversityPage() {
 
   const itemVariants = {
     hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 100, damping: 15 } },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.3 } },
   };
 
   const isLoading = coursesLoading || examsLoading || workshopsLoading || forumsLoading;

@@ -40,7 +40,7 @@ export const TaskExpandedView = ({
             initial={{ opacity: 0, x: 400 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 400 }}
-            transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+            transition={{ duration: 0.3 }}
             className="fixed right-0 top-0 z-50 h-screen w-full max-w-xl overflow-y-auto bg-white dark:bg-slate-800 shadow-2xl"
           >
             {/* Header */}

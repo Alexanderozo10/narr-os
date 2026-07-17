@@ -58,7 +58,7 @@ export function CalendarRightPanel({
     visible: {
       opacity: 1,
       y: 0,
-      transition: { type: 'spring', stiffness: 100, damping: 16 },
+      transition: { duration: 0.3 },
     },
   };
 

@@ -88,7 +88,7 @@ export function MyDaySection({
     visible: {
       opacity: 1,
       y: 0,
-      transition: { type: 'spring', stiffness: 100, damping: 15 },
+      transition: { duration: 0.3 },
     },
   };
 
@@ -97,7 +97,7 @@ export function MyDaySection({
     visible: {
       opacity: 1,
       x: 0,
-      transition: { type: 'spring', stiffness: 100, damping: 15 },
+      transition: { duration: 0.3 },
     },
   };
 

@@ -29,7 +29,7 @@ export function EmptyStateCard({
       <motion.div
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
-        transition={{ delay: 0.1, type: 'spring' }}
+        transition={{ delay: 0.1, duration: 0.3 }}
         className="mb-4"
       >
         <p className="text-6xl">{emoji || '📭'}</p>
