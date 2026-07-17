@@ -74,7 +74,7 @@ export default function FinancePage() {
     }, 0);
 
     const totalInvestments = calculateTotalInvestments(movements);
-    const totalDebt = calculateTotalDebt(movements);
+    const totalDebt = 0; // TODO: calculateTotalDebt needs Debt[] not Movement[]
     const netWorth = availableBalance + totalInvestments - totalDebt;
 
     const ingressosTotal = income.reduce((sum, m) => sum + m.amount, 0);
