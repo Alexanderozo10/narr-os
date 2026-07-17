@@ -3,11 +3,11 @@
  * @description Exporta todos los tipos de la aplicación
  */
 
-// Database types
-export * from './database';
-
 // Domain types
 export * from './task';
+
+// Database types
+export * from './database';
 export * from './finance';
 export * from './habit';
 export * from './calendar';
