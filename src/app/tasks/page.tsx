@@ -25,7 +25,7 @@ const getProgressLabel = (progress: number) => {
 
 export default function TasksPage() {
   const { user } = useAuth();
-  const { tasks, isLoading, error, fetchTasks, createTask } = useTasks();
+  const { tasks, loading: isLoading, error, getTasks: fetchTasks, createTask } = useTasks();
   const [showModal, setShowModal] = useState(false);
   const [formData, setFormData] = useState({
     title: '',
